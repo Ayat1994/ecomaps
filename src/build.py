@@ -444,7 +444,8 @@ RIG = 'https://www.instagram.com/stories/highlights/17927520688482894/'
 
 def reviews_html(mode, i, v):
     tag = {'world': 'w', 'kz': 'k', 'biz': 'b'}[mode]
-    lst = sorted(REVIEWS, key=lambda r: (tag not in r[3], (i == 1) != (r[3] in ('k', 'wk') and any(c in r[2] for c in 'әғқңөұүһі'))))
+    cityf = v.get('_rvcity', '')
+    lst = sorted(REVIEWS, key=lambda r: (not (cityf and r[1] == cityf), tag not in r[3], (i == 1) != (r[3] in ('k', 'wk') and any(c in r[2] for c in 'әғқңөұүһі'))))
     cards = []
     for name, city, text, _ in lst[:9]:
         sub = (esc(city) + ' · ' if city else '') + '★★★★★'
@@ -460,6 +461,18 @@ def hero_price(mode, i, v):
     else: main = f'{v["hp_from"]} <b>{f(lo)} ₸</b>'
     inst = v['hp_inst'].replace('{m}', f(lo / 12))
     return f'<p class="hprice reveal">{main}{" · " + inst if inst else ""}</p>'
+
+from landings import LANDINGS
+
+def seo_html(L):
+    ps = ''.join(f'<p>{esc(x)}</p>' for x in L['seo_p'])
+    li = ''.join(f'<li>{esc(x)}</li>' for x in L.get('seo_li', []))
+    return (f'<section class="about-sec seo-sec" id="seo">\n  <div class="wrap">\n    <span class="kicker">ECOMAPS</span>\n'
+            f'    <h2>{esc(L["seo_h"])}</h2>\n    <div class="about-tx">{ps}' + (f'<ul class="seo-li">{li}</ul>' if li else '') + '</div>\n  </div>\n</section>\n')
+
+def seo_links(cur):
+    a = ''.join(f'<a href="/{L["slug"]}"{" class=\"on\"" if L["slug"] == cur else ""}>{esc(L["nav"])}</a>' for L in LANDINGS)
+    return f'<div class="wrap seo-links"><b>Популярное:</b> {a}</div>'
 
 def esc(s): return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
@@ -522,7 +535,7 @@ ABOUT = {
 ABOUT_KICKER = ['О продукции', 'Өнім туралы', 'About']
 
 def faq_items(mode, i, v):
-    out = []
+    out = [('x', q, a) for q, a in v.get('_xfaq', [])]
     for q in FAQ_SET[mode]:
         qq, aa = (FQ[q + 'q'][i], FQ[q + 'a'][i]) if q + 'q' in FQ else (v[q + 'q'], v[q + 'a'])
         if qq: out.append((q, qq, aa))
@@ -564,7 +577,7 @@ def h1_html(v):
         return (f'<h1 class="reveal h1-key">{esc(v["h1k"])}</h1>\n'
                 f'    <p class="h1s reveal">{esc(v["h1a"])} <em>{esc(v["h1b"])}</em></p>')
     return f'<h1 class="reveal">{esc(v["h1a"])} <em>{esc(v["h1b"])}</em></h1>'
-RAW = ('reviews_html', 'hero_price', 'calc_sizes', 'oai_pixel', 'tt_pixel', 'ver', 'langlinks', 'jsdata', 'P', 'path', 'htmllang', 'ym_id', 'meta_pixel', 'hreflangs', 'calc_types',
+RAW = ('seo_html', 'seo_links', 'reviews_html', 'hero_price', 'calc_sizes', 'oai_pixel', 'tt_pixel', 'ver', 'langlinks', 'jsdata', 'P', 'path', 'htmllang', 'ym_id', 'meta_pixel', 'hreflangs', 'calc_types',
        'href_world', 'href_kz', 'href_biz', 'mode', 'hero_img', 'hero_webp', 'h1_html', 'faq_html', 'about_html', 'jsonld', 'h1k_html', 'pay_html', 'shop_links')
 
 # ---------- SEO: разметка schema.org (компания, товар, вопросы) ----------
@@ -595,62 +608,84 @@ def jsonld(mode, i, path, v):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
-for mode, pp in PAGES:
-    for i, (code, htmllang, lp) in enumerate(LANGS):
-        path = lp + pp
-        P = '../' * path.count('/')
-        out = tpl
-        links = [f'<a href="/{l2}{pp}" hreflang="{c2}"{" class=\"on\"" if i == j else ""}>{LABEL[c2]}</a>'
+def build_page(mode, pp, i, L=None):
+    """L — посадочная страница из landings.py (только RU) или None для основных страниц."""
+    code, htmllang, lp = LANGS[i]
+    path = lp + pp
+    P = '../' * path.count('/')
+    out = tpl
+    links = [f'<a href="/{l2}{pp}" hreflang="{c2}"{" class=\"on\"" if i == j else ""}>{LABEL[c2]}</a>'
+             for j, (c2, _, l2) in enumerate(LANGS)]
+    hl = [f'<link rel="alternate" hreflang="{c2}" href="https://ecomaps.kz/{l2}{pp}">' for c2, _, l2 in LANGS]
+    hl.append(f'<link rel="alternate" hreflang="x-default" href="https://ecomaps.kz/{pp}">')
+    if L:  # посадочная есть только на русском: переключатель языка ведёт на основную страницу, hreflang не ставим
+        base = dict(PAGES)[mode]
+        links = [f'<a href="/{l2}{base if j else pp}" hreflang="{c2}"{" class=\"on\"" if j == 0 else ""}>{LABEL[c2]}</a>'
                  for j, (c2, _, l2) in enumerate(LANGS)]
-        hl = [f'<link rel="alternate" hreflang="{c2}" href="https://ecomaps.kz/{l2}{pp}">' for c2, _, l2 in LANGS]
-        hl.append(f'<link rel="alternate" hreflang="x-default" href="https://ecomaps.kz/{pp}">')
-        vals = {k: v[i] for k, v in T.items()}
-        vals.update({k: v[i] for k, v in PT.get(mode, {}).items()})
-        ct = ''.join(f'<button{" class=\"on\"" if n == CALC_DEF[mode] else ""}{" data-np" if n in CALC_NP[mode] else ""}{f" data-add=\"{CALC_ADD.get(mode, {}).get(n)}\"" if CALC_ADD.get(mode, {}).get(n) else ""}>{esc(x[i])}</button>' for n, x in enumerate(CALC[mode]))
-        if mode in PRICES:
-            cs = ''.join(f'<button{" class=\"on\"" if n == PRICE_DEF[mode] else ""} data-p="{pr}">{sz}<small class="cm">{cm}</small></button>'
-                         for n, (sz, cm, pr) in enumerate(PRICES[mode]))
-        else:
-            cs = ''.join(f'<button{" class=\"on\"" if n == 1 else ""}>{esc(T[k][i])}</button>' for n, k in enumerate(('s_small', 's_mid', 's_big')))
-        cs += f'<button>{esc(T["own_size"][i])}</button>'
-        vals.update(oai_pixel=OAI_PIXEL_ID, tt_pixel=TT_PIXEL_ID, ver=VER, ym_id=YM_ID, meta_pixel=META_PIXEL_ID, htmllang=htmllang, path=path, P=P, mode=mode,
-                    langlinks=''.join(links), hreflangs='\n'.join(hl), calc_types=ct, calc_sizes=cs, hero_img=HERO[mode],
-                    **{f'href_{m}': f'/{lp}{p}' for m, p in PAGES})
-        vals['h1_html'] = h1_html(vals)
-        vals['hero_webp'] = HERO[mode].replace('.jpg', '.webp')
-        vals['faq_html'] = faq_html(mode, i, vals)
-        vals['reviews_html'] = reviews_html(mode, i, vals)
-        vals['hero_price'] = hero_price(mode, i, vals)
-        vals['rv_2gis'] = R2GIS; vals['rv_igurl'] = RIG
-        vals['about_html'] = about_html(mode, i)
-        vals['jsonld'] = jsonld(mode, i, path, vals)
-        vals['pay_html'] = pay_html(code, vals)
-        vals['shop_links'] = shop_links(code, vals)
-        js = {'cap': {k: v[i] for k, v in JS['cap'].items()}, 'calc': {k: v[i] for k, v in CALC_JS.items()}, 'cb': {k: T['cb_' + k][i] for k in ('ok', 'bad', 'err')}}
-        if code == 'en':
-            js['calc']['free'] = 'Delivery cost to your country is confirmed by the manager'
-        vals['jsdata'] = json.dumps(js, ensure_ascii=False)
-        def sub(m):
-            k = m.group(1)
-            if k not in vals: raise KeyError(k)
-            return vals[k] if k in RAW else esc(vals[k])
-        out = re.sub(r'\{\{(\w+)\}\}', sub, out)
-        out = strip_modes(out, mode)
-        # версия картинок: при замене фото браузер сразу загрузит новое
-        out = re.sub(r'(img/[\w/\-]+\.(?:jpg|webp|png|svg))(?!\?)', lambda m: m.group(1) + '?v=' + IMGV, out)
-        out = out.replace('.webp" alt="${C[k]}"', '.webp?v=' + IMGV + '" alt="${C[k]}"')
-        # Английская версия (ОАЭ, Катар): все кнопки WhatsApp — сразу на 77064299895,
-        # без распределителя /whatsapp, с готовым текстом, чтобы менеджер видел, что клиент с EN-сайта.
-        if code == 'en' or not SALE:
-            out = re.sub(r'\n  <div class="sale-bar".*?</script>', '', out, count=1, flags=re.S)
-        if code == 'en':
-            # акция только для Казахстана — на EN полоску не показываем
-            out = re.sub(r'\n  <div class="sale-bar".*?</script>', '', out, count=1, flags=re.S)
-            out = out.replace('href="https://ecomaps.kz/whatsapp"', 'href="' + EN_WA + '"')
-        dst = os.path.join(ROOT, path, 'index.html')
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        open(dst, 'w', encoding='utf-8').write(out)
-        print('built', path or '/')
+        hl = []
+    vals = {k: v[i] for k, v in T.items()}
+    vals.update({k: v[i] for k, v in PT.get(mode, {}).items()})
+    vals['seo_html'] = ''
+    if L:
+        vals.update(title=L['title'], og_title=L['title'], desc=L['desc'], h1k=L['h1k'], hero_lead=L['lead'],
+                    _xfaq=L.get('faq', []), _rvcity=L.get('rv_city', ''))
+        vals['seo_html'] = seo_html(L)
+    vals['seo_links'] = seo_links(pp) if i == 0 else ''
+    cdef = (L or {}).get('calc_def', CALC_DEF[mode])
+    ct = ''.join(f'<button{" class=\"on\"" if n == cdef else ""}{" data-np" if n in CALC_NP[mode] else ""}{f" data-add=\"{CALC_ADD.get(mode, {}).get(n)}\"" if CALC_ADD.get(mode, {}).get(n) else ""}>{esc(x[i])}</button>' for n, x in enumerate(CALC[mode]))
+    if mode in PRICES:
+        cs = ''.join(f'<button{" class=\"on\"" if n == PRICE_DEF[mode] else ""} data-p="{pr}">{sz}<small class="cm">{cm}</small></button>'
+                     for n, (sz, cm, pr) in enumerate(PRICES[mode]))
+    else:
+        cs = ''.join(f'<button{" class=\"on\"" if n == 1 else ""}>{esc(T[k][i])}</button>' for n, k in enumerate(('s_small', 's_mid', 's_big')))
+    cs += f'<button>{esc(T["own_size"][i])}</button>'
+    vals.update(oai_pixel=OAI_PIXEL_ID, tt_pixel=TT_PIXEL_ID, ver=VER, ym_id=YM_ID, meta_pixel=META_PIXEL_ID, htmllang=htmllang, path=path, P=P, mode=mode,
+                langlinks=''.join(links), hreflangs='\n'.join(hl), calc_types=ct, calc_sizes=cs, hero_img=HERO[mode],
+                **{f'href_{m}': f'/{lp}{p}' for m, p in PAGES})
+    vals['h1_html'] = h1_html(vals)
+    vals['hero_webp'] = HERO[mode].replace('.jpg', '.webp')
+    vals['faq_html'] = faq_html(mode, i, vals)
+    vals['reviews_html'] = reviews_html(mode, i, vals)
+    vals['hero_price'] = hero_price(mode, i, vals)
+    vals['rv_2gis'] = R2GIS; vals['rv_igurl'] = RIG
+    vals['about_html'] = about_html(mode, i)
+    vals['jsonld'] = jsonld(mode, i, path, vals)
+    vals['pay_html'] = pay_html(code, vals)
+    vals['shop_links'] = shop_links(code, vals)
+    js = {'cap': {k: v[i] for k, v in JS['cap'].items()}, 'calc': {k: v[i] for k, v in CALC_JS.items()}, 'cb': {k: T['cb_' + k][i] for k in ('ok', 'bad', 'err')}}
+    if code == 'en':
+        js['calc']['free'] = 'Delivery cost to your country is confirmed by the manager'
+    vals['jsdata'] = json.dumps(js, ensure_ascii=False)
+    def sub(m):
+        k = m.group(1)
+        if k not in vals: raise KeyError(k)
+        return vals[k] if k in RAW else esc(vals[k])
+    out = re.sub(r'\{\{(\w+)\}\}', sub, out)
+    out = strip_modes(out, mode)
+    # версия картинок: при замене фото браузер сразу загрузит новое
+    out = re.sub(r'(img/[\w/\-]+\.(?:jpg|webp|png|svg))(?!\?)', lambda m: m.group(1) + '?v=' + IMGV, out)
+    out = out.replace('.webp" alt="${C[k]}"', '.webp?v=' + IMGV + '" alt="${C[k]}"')
+    # Английская версия (ОАЭ, Катар): все кнопки WhatsApp — сразу на 77064299895,
+    # без распределителя /whatsapp, с готовым текстом, чтобы менеджер видел, что клиент с EN-сайта.
+    if code == 'en' or not SALE:
+        out = re.sub(r'\n  <div class="sale-bar".*?</script>', '', out, count=1, flags=re.S)
+    if code == 'en':
+        # акция только для Казахстана — на EN полоску не показываем
+        out = re.sub(r'\n  <div class="sale-bar".*?</script>', '', out, count=1, flags=re.S)
+        out = out.replace('href="https://ecomaps.kz/whatsapp"', 'href="' + EN_WA + '"')
+    dst = os.path.join(ROOT, path, 'index.html')
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    open(dst, 'w', encoding='utf-8').write(out)
+    print('built', path or '/')
+
+
+
+for mode, pp in PAGES:
+    for i in range(len(LANGS)):
+        build_page(mode, pp, i)
+
+for L in LANDINGS:
+    build_page(L['mode'], L['slug'], 0, L)
 
 
 # ---------- SEO: robots.txt и sitemap.xml ----------
@@ -662,6 +697,8 @@ for mode, pp in PAGES:
     for c, _, l in LANGS:
         pr = '1.0' if not (l + pp) else '0.8'
         urls.append(f'<url><loc>https://ecomaps.kz/{l}{pp}</loc><lastmod>{today}</lastmod><priority>{pr}</priority>{alts}</url>')
+for L in LANDINGS:
+    urls.append(f'<url><loc>https://ecomaps.kz/{L["slug"]}</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
     'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(urls) + '\n</urlset>\n')

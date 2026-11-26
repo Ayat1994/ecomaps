@@ -513,3 +513,10 @@ body[data-mode=kz] .seg .cm,body[data-mode=world] .seg .cm{display:block}
   .mb-l{display:none}
   .modebar,.modebar.show{padding:5px 8px}
 }
+/* посадочные страницы (27.11) */
+.seo-li{margin:14px 0 0;padding-left:20px}
+.seo-li li{margin:6px 0}
+.seo-links{display:flex;flex-wrap:wrap;column-gap:16px;row-gap:2px;align-items:baseline;max-width:100%;box-sizing:border-box;padding-top:22px;margin-top:22px;border-top:1px solid rgba(255,255,255,.12);font-size:13px;line-height:2;opacity:.85}
+.seo-links b{margin-right:6px}
+.seo-links a{color:inherit}
+.seo-links a.on{opacity:.55;pointer-events:none}
