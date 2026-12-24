@@ -26,3 +26,9 @@ ALERT_BELOW = "70"            # ниже — «Звонок ниже 70%»
 GOOD_FROM = "90"              # от этого — «Хороший звонок»
 NOTIFY_ALL_CALLS = "0"        # 1 — присылать в Telegram каждый разбор
 GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+[observability]          # журналы в Cloudflare (бесплатно до 0,5 ГБ в день)
+enabled = true
+
+[observability.logs]
+invocation_logs = true
