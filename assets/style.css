@@ -520,3 +520,6 @@ body[data-mode=kz] .seg .cm,body[data-mode=world] .seg .cm{display:block}
 .seo-links b{margin-right:6px}
 .seo-links a{color:inherit}
 .seo-links a.on{opacity:.55;pointer-events:none}
+.seo-see{margin-top:18px;line-height:2}
+.seo-see b{margin-right:6px}
+.seo-see a{margin-right:14px;color:var(--navy);font-weight:700;text-underline-offset:3px}

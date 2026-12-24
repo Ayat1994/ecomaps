@@ -464,15 +464,26 @@ def hero_price(mode, i, v):
 
 from landings import LANDINGS
 
-def seo_html(L):
+def _nav(L, i): return L['kk']['nav'] if i == 1 and L.get('kk') else L['nav']
+
+def seo_html(L, i=0):
     ps = ''.join(f'<p>{esc(x)}</p>' for x in L['seo_p'])
     li = ''.join(f'<li>{esc(x)}</li>' for x in L.get('seo_li', []))
+    # «Смотрите также»: до 5 других посадочных той же темы (сначала не-города), чтобы поисковик и человек ходили по ним
+    lp = LANGS[i][2]
+    rel = [x for x in LANDINGS if x['slug'] != L['slug'] and (i == 0 or x.get('kk'))]
+    rel.sort(key=lambda x: (x['mode'] != L['mode'], x['slug'].startswith('karta-mira-') and x['slug'].count('-') == 2 and x['slug'][11:-1] not in ('na-stenu',)))
+    see = ''.join(f'<a href="/{lp}{x["slug"]}">{esc(_nav(x, i))}</a>' for x in rel[:5])
+    see_t = ['Смотрите также:', 'Сондай-ақ қараңыз:', 'See also:'][i]
     return (f'<section class="about-sec seo-sec" id="seo">\n  <div class="wrap">\n    <span class="kicker">ECOMAPS</span>\n'
-            f'    <h2>{esc(L["seo_h"])}</h2>\n    <div class="about-tx">{ps}' + (f'<ul class="seo-li">{li}</ul>' if li else '') + '</div>\n  </div>\n</section>\n')
+            f'    <h2>{esc(L["seo_h"])}</h2>\n    <div class="about-tx">{ps}' + (f'<ul class="seo-li">{li}</ul>' if li else '')
+            + f'<p class="seo-see"><b>{see_t}</b> {see}</p></div>\n  </div>\n</section>\n')
 
-def seo_links(cur):
-    a = ''.join(f'<a href="/{L["slug"]}"{" class=\"on\"" if L["slug"] == cur else ""}>{esc(L["nav"])}</a>' for L in LANDINGS)
-    return f'<div class="wrap seo-links"><b>Популярное:</b> {a}</div>'
+def seo_links(cur, i=0):
+    lp = LANGS[i][2]
+    a = ''.join(f'<a href="/{lp}{L["slug"]}"{" class=\"on\"" if L["slug"] == cur else ""}>{esc(_nav(L, i))}</a>'
+                for L in LANDINGS if i == 0 or L.get('kk'))
+    return f'<div class="wrap seo-links"><b>{["Популярное:", "Танымал:"][i]}</b> {a}</div>'
 
 def esc(s): return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
 
@@ -604,7 +615,9 @@ def jsonld(mode, i, path, v):
     faq = {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': qq,
                                                'acceptedAnswer': {'@type': 'Answer', 'text': aa}} for _, qq, aa in faq_items(mode, i, v)]}
     # товар с ценой — только на странице карты мира (без цены Google считает разметку товара ошибкой)
-    data = {'@context': 'https://schema.org', '@graph': [store, page] + ([prod] if mode in PRICES else []) + [faq]}
+    crumbs = [{'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': n + 1, 'name': nm, 'item': u}
+                                                               for n, (nm, u) in enumerate(v['_crumb'])]}] if v.get('_crumb') else []
+    data = {'@context': 'https://schema.org', '@graph': [store, page] + ([prod] if mode in PRICES else []) + [faq] + crumbs}
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + '</script>'
 
 
@@ -618,19 +631,27 @@ def build_page(mode, pp, i, L=None):
              for j, (c2, _, l2) in enumerate(LANGS)]
     hl = [f'<link rel="alternate" hreflang="{c2}" href="https://ecomaps.kz/{l2}{pp}">' for c2, _, l2 in LANGS]
     hl.append(f'<link rel="alternate" hreflang="x-default" href="https://ecomaps.kz/{pp}">')
-    if L:  # посадочная есть только на русском: переключатель языка ведёт на основную страницу, hreflang не ставим
+    if L:  # посадочная есть на RU и KZ: для EN переключатель ведёт на основную английскую страницу
         base = dict(PAGES)[mode]
-        links = [f'<a href="/{l2}{base if j else pp}" hreflang="{c2}"{" class=\"on\"" if j == 0 else ""}>{LABEL[c2]}</a>'
+        has = {0: True, 1: bool(L.get('kk'))}
+        links = [f'<a href="/{l2}{pp if has.get(j) else base}" hreflang="{c2}"{" class=\"on\"" if j == i else ""}>{LABEL[c2]}</a>'
                  for j, (c2, _, l2) in enumerate(LANGS)]
-        hl = []
+        hl = [f'<link rel="alternate" hreflang="{c2}" href="https://ecomaps.kz/{l2}{pp}">' for j, (c2, _, l2) in enumerate(LANGS) if has.get(j)]
+        if len(hl) > 1:
+            hl.append(f'<link rel="alternate" hreflang="x-default" href="https://ecomaps.kz/{pp}">')
+        else:
+            hl = []
+        if i == 1: L = {**L, **L['kk']}
     vals = {k: v[i] for k, v in T.items()}
     vals.update({k: v[i] for k, v in PT.get(mode, {}).items()})
     vals['seo_html'] = ''
     if L:
         vals.update(title=L['title'], og_title=L['title'], desc=L['desc'], h1k=L['h1k'], hero_lead=L['lead'],
                     _xfaq=L.get('faq', []), _rvcity=L.get('rv_city', ''))
-        vals['seo_html'] = seo_html(L)
-    vals['seo_links'] = seo_links(pp) if i == 0 else ''
+        vals['seo_html'] = seo_html(L, i)
+        home = ['Главная', 'Басты бет', 'Home'][i]
+        vals['_crumb'] = [(home, 'https://ecomaps.kz/' + lp), (L['nav'], 'https://ecomaps.kz/' + lp + pp)]
+    vals['seo_links'] = seo_links(pp, i) if i in (0, 1) else ''
     cdef = (L or {}).get('calc_def', CALC_DEF[mode])
     ct = ''.join(f'<button{" class=\"on\"" if n == cdef else ""}{" data-np" if n in CALC_NP[mode] else ""}{f" data-add=\"{CALC_ADD.get(mode, {}).get(n)}\"" if CALC_ADD.get(mode, {}).get(n) else ""}>{esc(x[i])}</button>' for n, x in enumerate(CALC[mode]))
     if mode in PRICES:
@@ -686,6 +707,8 @@ for mode, pp in PAGES:
 
 for L in LANDINGS:
     build_page(L['mode'], L['slug'], 0, L)
+    if L.get('kk'):
+        build_page(L['mode'], L['slug'], 1, L)
 
 
 # ---------- SEO: robots.txt и sitemap.xml ----------
@@ -698,6 +721,8 @@ for mode, pp in PAGES:
         pr = '1.0' if not (l + pp) else '0.8'
         urls.append(f'<url><loc>https://ecomaps.kz/{l}{pp}</loc><lastmod>{today}</lastmod><priority>{pr}</priority>{alts}</url>')
 for L in LANDINGS:
+    if L.get('kk'):
+        urls.append(f'<url><loc>https://ecomaps.kz/kz/{L["slug"]}</loc><lastmod>{today}</lastmod><priority>0.6</priority></url>')
     urls.append(f'<url><loc>https://ecomaps.kz/{L["slug"]}</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
