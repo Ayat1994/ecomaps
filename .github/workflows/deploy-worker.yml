@@ -16,5 +16,7 @@ jobs:
           workingDirectory: worker
           secrets: |
             TG_TOKEN
+            AMO_TOKEN
         env:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          AMO_TOKEN: ${{ secrets.AMO_TOKEN }}

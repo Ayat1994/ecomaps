@@ -1,4 +1,5 @@
-// Заявки «Перезвоните мне» с сайта ecomaps.kz → Telegram.
+// Заявки «Перезвоните мне» с сайта ecomaps.kz → Telegram и amoCRM (сделка + контакт + примечание).
+// amoCRM: AMO_DOMAIN (vars, например ecomaps.amocrm.ru) и секрет AMO_TOKEN (долгосрочный токен интеграции).
 // Маршрут: ecomaps.kz/api/* (см. worker/wrangler.toml). Секреты TG_TOKEN и TG_CHAT_ID
 // задаются при деплое из секретов GitHub (workflow deploy-worker.yml), в коде их нет.
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 500);
@@ -38,7 +39,44 @@ export default {
       });
       if (r.ok) sent++;
     }
-    if (!sent) return json({ ok: false, error: 'telegram' }, 502);
+    let amo = 'off';
+    if (env.AMO_TOKEN && env.AMO_DOMAIN) {
+      try { amo = await toAmo(env, { phone, name: d.name, note: d.note, page: d.page, place: d.place, utm: d.utm, city }); }
+      catch (e) { amo = 'error'; }
+      if (amo !== 'ok') {  // заявка не должна потеряться: предупреждаем в Telegram
+        for (const chat of String(env.TG_CHAT_ID).split(',').map(s => s.trim()).filter(Boolean))
+          await fetch(`https://api.telegram.org/bot${env.TG_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ chat_id: chat, text: `⚠️ Заявку ${phone} не удалось создать в amoCRM (${amo}). Внесите вручную.` }) });
+      }
+    }
+    if (!sent && amo !== 'ok') return json({ ok: false, error: 'delivery' }, 502);
     return json({ ok: true });
   },
 };
+
+
+// ---------- amoCRM ----------
+async function toAmo(env, x) {
+  const base = `https://${env.AMO_DOMAIN}/api/v4`;
+  const h = { 'Authorization': `Bearer ${env.AMO_TOKEN}`, 'content-type': 'application/json' };
+  const src = 'Сайт ecomaps.kz';
+  const lead = {
+    name: `${src}: перезвонить ${x.phone}`,
+    _embedded: {
+      tags: [{ name: src }, { name: 'Перезвоните мне' }],
+      contacts: [{ first_name: (x.name || 'Клиент с сайта').slice(0, 100),
+                   custom_fields_values: [{ field_code: 'PHONE', values: [{ value: x.phone, enum_code: 'MOB' }] }] }],
+    },
+  };
+  if (env.AMO_PIPELINE_ID) lead.pipeline_id = Number(env.AMO_PIPELINE_ID);
+  if (env.AMO_STATUS_ID) lead.status_id = Number(env.AMO_STATUS_ID);
+  const r = await fetch(`${base}/leads/complex`, { method: 'POST', headers: h, body: JSON.stringify([lead]) });
+  if (!r.ok) return 'http ' + r.status;
+  const j = await r.json();
+  const id = j && j[0] && j[0].id;
+  if (!id) return 'no id';
+  const text = ['Заявка с сайта: перезвонить', x.note ? 'Интерес: ' + x.note : '', 'Страница: ' + (x.page || '') + (x.place ? ' · кнопка ' + x.place : ''),
+                x.utm ? 'Источник: ' + x.utm : '', x.city ? 'Город по IP: ' + x.city : ''].filter(Boolean).join('\n').slice(0, 3000);
+  await fetch(`${base}/leads/${id}/notes`, { method: 'POST', headers: h, body: JSON.stringify([{ note_type: 'common', params: { text } }]) });
+  return 'ok';
+}

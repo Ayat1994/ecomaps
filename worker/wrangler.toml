@@ -7,3 +7,7 @@ routes = [{ pattern = "ecomaps.kz/api/*", zone_name = "ecomaps.kz" }]
 [vars]
 # куда слать заявки: личный чат владельца с ботом @ecomaps_ads_report_bot (несколько — через запятую)
 TG_CHAT_ID = "271851854"
+# amoCRM аккаунт «Ecomaps»; токен — секрет AMO_TOKEN (GitHub → deploy-worker.yml)
+AMO_DOMAIN = "654687.amocrm.ru"
+AMO_PIPELINE_ID = "322731"   # ОП №1
+AMO_STATUS_ID = "49559575"   # этап «новые лиды»
