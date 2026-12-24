@@ -7,8 +7,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 tpl = open(os.path.join(ROOT, 'src', 'template.html'), encoding='utf-8').read()
 
 T = {
- 'title': ['Деревянная карта мира с подсветкой — купить в РК | ECOMAPS', 'Подсветкасы бар ағаш әлем картасы — Қазақстан | ECOMAPS', 'Wooden backlit world map for your wall | ECOMAPS'],
- 'desc': ['Многоуровневые карты мира из дерева с подсветкой: 13 расцветок, надписи на 3 языках, 8 рабочих дней. Доставка и монтаж по Казахстану, рассрочка Kaspi.', 'Подсветкасы бар көп деңгейлі ағаш әлем карталары: 13 түс, 3 тілде жазу, 8 жұмыс күні. Бүкіл Қазақстан бойынша жеткізу, орнату, Kaspi бөліп төлеу.', 'Multi-layer wooden world maps with backlight: 13 colour schemes, labels in 3 languages, made in 8 working days.'],
+ 'title': ['Деревянная карта мира с подсветкой — купить в РК | ECOMAPS', 'Жарығы бар ағаш әлем картасы — Қазақстан | ECOMAPS', 'Wooden backlit world map for your wall | ECOMAPS'],
+ 'desc': ['Многоуровневые карты мира из дерева с подсветкой: 13 расцветок, надписи на 3 языках, 8 рабочих дней. Доставка и монтаж по Казахстану, рассрочка Kaspi.', 'Жарығы бар көп деңгейлі ағаш әлем карталары: 13 түс, 3 тілде жазу, 8 жұмыс күні. Бүкіл Қазақстан бойынша жеткізу, орнату, Kaspi бөліп төлеу.', 'Multi-layer wooden world maps with backlight: 13 colour schemes, labels in 3 languages, made in 8 working days.'],
  'og_title': ['ECOMAPS — весь мир перед тобой', 'ECOMAPS — бүкіл әлем алдыңда', 'ECOMAPS — the whole world before you'],
  'descriptor': ['интерьерные карты мира', 'интерьерлік әлем карталары', 'interior world maps'],
  'nav_catalog': ['Каталог', 'Каталог', 'Catalog'],
@@ -18,16 +18,16 @@ T = {
  'nav_works': ['Работы', 'Жұмыстар', 'Our work'],
  'nav_faq': ['Вопросы', 'Сұрақтар', 'FAQ'],
  'phone_sub': ['WhatsApp · по всему Казахстану', 'WhatsApp · бүкіл Қазақстан бойынша', 'WhatsApp · all over Kazakhstan'],
- 'hero_alt': ['Деревянная карта мира с подсветкой на стене', 'Қабырғадағы подсветкасы бар ағаш әлем картасы', 'Backlit wooden world map on a wall'],
+ 'hero_alt': ['Деревянная карта мира с подсветкой на стене', 'Қабырғадағы жарығы бар ағаш әлем картасы', 'Backlit wooden world map on a wall'],
  'badge_tag': ['Акция', 'Акция', 'Offer'],
  # SALE (ниже): True — показывать акционную полосу, зачёркнутую цену ×2 и «Скидка 50%». Акция 10–12.11.2026 завершена 13.11.
  # Акция 10–12.11.2026 (реклама Meta «Только 3 дня — скидки до 50%»); полоску убираем вручную по команде владельца (sale_* + блок .sale-bar в template.html).
  'sale_tag': ['Только 3 дня', 'Тек 3 күн', ''], 'sale_txt': ['Скидки до 50% на карты из дерева', 'Ағаш карталарға 50%-ға дейін жеңілдік', ''], 'sale_btn': ['Узнать цену со скидкой', 'Жеңілдікпен бағасын білу', ''],
  'badge': ['Логотип компании на карте в подарок', 'Компания логотипі картаға сыйлыққа', 'Your company logo on the map for free'],
- 'h1k': ['Деревянная карта мира с подсветкой', 'Подсветкасы бар ағаш әлем картасы', 'Wooden backlit world map'],
+ 'h1k': ['Деревянная карта мира с подсветкой', 'Жарығы бар ағаш әлем картасы', 'Wooden backlit world map'],
  'h1a': ['Весь мир', 'Бүкіл әлем', 'The whole world'],
  'h1b': ['перед тобой', 'алдыңда', 'before you'],
- 'hero_lead': ['Многоуровневая деревянная карта мира с подсветкой: главный акцент гостиной, кабинета или детской. Лидер продаж интерьерных карт в Казахстане.', 'Подсветкасы бар көп деңгейлі ағаш әлем картасы: қонақ бөлменің, кабинеттің немесе балалар бөлмесінің басты әшекейі. Қазақстандағы интерьер карталары сатылымының көшбасшысы.', 'A multi-layer wooden world map with backlight, the centrepiece of a living room, study or kids’ room. Kazakhstan’s best-selling interior maps.'],
+ 'hero_lead': ['Многоуровневая деревянная карта мира с подсветкой: главный акцент гостиной, кабинета или детской. Лидер продаж интерьерных карт в Казахстане.', 'Жарығы бар көп деңгейлі ағаш әлем картасы: қонақ бөлменің, кабинеттің немесе балалар бөлмесінің басты әшекейі. Қазақстандағы интерьер карталары сатылымының көшбасшысы.', 'A multi-layer wooden world map with backlight, the centrepiece of a living room, study or kids’ room. Kazakhstan’s best-selling interior maps.'],
  'check1': ['Бесплатная доставка и установка в любом городе Казахстана', 'Қазақстанның кез келген қаласына тегін жеткізу және орнату', 'Delivery and installation in any city of Kazakhstan'],
  'check2': ['Изготовление за 8 рабочих дней', '8 жұмыс күнінде дайындаймыз', 'Made in 8 working days'],
  'check3': ['Рассрочка Kaspi Red, 0-0-12 и 0-0-24', 'Kaspi Red, 0-0-12 және 0-0-24 бөліп төлеу', 'Kaspi Red installments 0-0-12 and 0-0-24'],
@@ -36,7 +36,7 @@ T = {
  'hero_wa_a': ['Напишите нам', 'Бізге жазыңыз', 'Message us'],
  'hero_wa_b': ['бесплатно покажем карту на вашей стене', 'картаны қабырғаңызда тегін көрсетеміз', 'free mock-up of the map on your wall'],
  'hp_from': ['от', 'бастап', 'from'],
- 'hp_inst': ['или от {m} ₸/мес в рассрочку Kaspi', 'немесе Kaspi бөліп төлеу айына {m} ₸ бастап', ''],
+ 'hp_inst': ['или от {m} ₸/мес в рассрочку Kaspi', 'немесе Kaspi бөліп төлеу айына {m} ₸-ден бастап', ''],
  # отзывы
  'rv_kicker': ['Отзывы', 'Пікірлер', 'Reviews'],
  'rv_h_a': ['Что говорят', 'Клиенттер', 'What clients'],
@@ -76,10 +76,10 @@ T = {
              'Көп деңгейлі рельефті карта: қонақ бөлмесінің, жатын бөлменің, кабинеттің немесе балалар бөлмесінің басты әшекейі. Әр ел — жеке бөлшек.',
              'A multi-layer relief map that becomes the centrepiece of a living room, bedroom, study or kids’ room. Every country is a separate piece.'],
  'world_l1': ['13 готовых расцветок или ваша', '13 дайын түс нұсқасы немесе өзіңіздікі', '13 ready colour schemes or your own'],
- 'world_l2': ['Тёплая или холодная подсветка', 'Жылы немесе суық подсветка', 'Warm or cool backlight'],
+ 'world_l2': ['Тёплая или холодная подсветка', 'Жылы немесе суық жарық', 'Warm or cool backlight'],
  'world_l3': ['Надписи на русском, казахском или английском', 'Жазулар орыс, қазақ немесе ағылшын тілінде', 'Labels in Russian, Kazakh or English'],
  'own_size': ['Свой размер', 'Өз өлшеміңіз', 'Custom size'],
- 'kz_pane_alt': ['Ночная карта Казахстана с подсветкой', 'Подсветкасы бар түнгі Қазақстан картасы', 'Night-style backlit map of Kazakhstan'],
+ 'kz_pane_alt': ['Ночная карта Казахстана с подсветкой', 'Жарығы бар түнгі Қазақстан картасы', 'Night-style backlit map of Kazakhstan'],
  'kz_h': ['Карта Казахстана', 'Қазақстан картасы', 'Map of Kazakhstan'],
  'kz_p': ['Обновлённая карта РК с новыми границами областей. От минимальной детализации до карты с железными дорогами, Каспийским морем и населёнными пунктами.',
           'Облыстардың жаңа шекаралары бар жаңартылған ҚР картасы. Қарапайым нұсқадан бастап темір жолдар, Каспий теңізі және елді мекендер бар картаға дейін.',
@@ -100,7 +100,7 @@ T = {
              'Our own production in Kazakhstan: cutting, engraving, printing and assembly. That is why besides maps we make panels, paintings, mirrors and design complete interiors.'],
  'sv1_h': ['Внутреннее оформление', 'Ішкі безендіру', 'Interior design'],
  'sv1_p': ['Оформление детских садов, школ, офисов и коворкингов под ключ: декор стен, подсветка, тематические зоны.',
-           'Балабақша, мектеп, кеңсе және коворкингтерді толық безендіру: қабырға декоры, подсветка, тақырыптық аймақтар.',
+           'Балабақша, мектеп, кеңсе және коворкингтерді толық безендіру: қабырға декоры, жарық, тақырыптық аймақтар.',
            'Turnkey design of kindergartens, schools, offices and co-working spaces: wall décor, lighting, themed zones.'],
  'sv2_h': ['Декор-панели', 'Декор-панельдер', 'Wall panels'],
  'sv2_p': ['Многоуровневые настенные панели из дерева, ХДФ и МДФ. Больше 20 шаблонов или ваш дизайн.',
@@ -111,7 +111,7 @@ T = {
            'Үй мен кеңсеге арналған жақтаудағы суреттер, постерлер және мотивациялық панно, соның ішінде компанияның фирмалық стилінде.',
            'Framed paintings, posters and motivational artwork for homes and offices, including in your corporate style.'],
  'sv4_h': ['Instagram-зеркала', 'Instagram-айналар', 'Instagram mirrors'],
- 'sv4_p': ['Зеркало в виде поста Instagram с вашим аккаунтом, логотипом, QR-кодом и подсветкой. Готовая фотозона для салона, кофейни, магазина или офиса.', 'Instagram жазбасы түріндегі айна: аккаунтыңыз, логотип, QR-код және подсветка. Салон, кофейня, дүкен немесе кеңсеге дайын фотоаймақ.', 'A mirror styled as an Instagram post with your account, logo, QR code and backlight. A ready-made photo zone for a salon, café, shop or office.'],
+ 'sv4_p': ['Зеркало в виде поста Instagram с вашим аккаунтом, логотипом, QR-кодом и подсветкой. Готовая фотозона для салона, кофейни, магазина или офиса.', 'Instagram жазбасы түріндегі айна: аккаунтыңыз, логотип, QR-код және жарық. Салон, кофейня, дүкен немесе кеңсеге дайын фотоаймақ.', 'A mirror styled as an Instagram post with your account, logo, QR code and backlight. A ready-made photo zone for a salon, café, shop or office.'],
  'sv5_h': ['Неон и вывески', 'Неон және маңдайшалар', 'Neon & signs'],
  'sv5_p': ['Неоновые надписи и световые вывески для интерьера, фотозон и входных групп.',
            'Интерьерге, фотоаймақтарға және кіреберіске арналған неон жазулар мен жарықты маңдайшалар.',
@@ -134,7 +134,7 @@ T = {
  'l_same': ['цена та же', 'баға бірдей', 'same price'],
  'q_glass': ['Подложка', 'Төсеніш', 'Backing'],
  'g_no': ['Без подложки', 'Төсеніш жоқ', 'No backing'], 'g_yes': ['Оргстекло', 'Оргшыны', 'Acrylic'],
- 'l_yes': ['С подсветкой', 'Подсветкамен', 'With backlight'], 'l_no': ['Без подсветки', 'Подсветкасыз', 'Without backlight'], 'l_help': ['Подскажите', 'Кеңес беріңіз', 'Advise me'],
+ 'l_yes': ['С подсветкой', 'Жарықпен', 'With backlight'], 'l_no': ['Без подсветки', 'Жарықсыз', 'Without backlight'], 'l_help': ['Подскажите', 'Кеңес беріңіз', 'Advise me'],
  'q4': ['Оплата', 'Төлем', 'Payment'],
  'p_kaspi': ['Kaspi рассрочка', 'Kaspi бөліп төлеу', 'Kaspi installments'], 'p_now': ['Сразу', 'Бірден', 'In full'], 'p_corp': ['Для юрлица', 'Заңды тұлға', 'Company invoice'],
  'res_h': ['Ваш расчёт', 'Сіздің есебіңіз', 'Your request'],
@@ -176,12 +176,12 @@ T = {
  'faq_h_a': ['Частые', 'Жиі қойылатын', 'Frequently asked'],
  'faq_h_b': ['вопросы', 'сұрақтар', 'questions'],
  'f1q': ['Сколько стоит карта?', 'Карта қанша тұрады?', 'How much does a map cost?'],
- 'f1a': ['Карта мира — от 80 000 ₸ (150×100 см) до 260 000 ₸ (500×300 см), карта Казахстана — от 80 000 ₸ (100×55 см) до 210 000 ₸ (300×170 см), рельефная 3D-карта РК — на 40 000 ₸ дороже. Цена одинаковая с подсветкой и без неё, доставка и установка по Казахстану бесплатно. Точную цену вашего размера покажет калькулятор выше.', 'Әлем картасы — 80 000 ₸ (150×100 см) бастап 260 000 ₸ (500×300 см) дейін, Қазақстан картасы — 80 000 ₸ (100×55 см) бастап 210 000 ₸ (300×170 см) дейін. Подсветкамен және подсветкасыз баға бірдей, Қазақстан бойынша жеткізу және орнату тегін.', 'World map from 80,000 ₸ (150×100 cm) to 260,000 ₸ (500×300 cm); Kazakhstan map from 80,000 ₸ (100×55 cm) to 210,000 ₸ (300×170 cm). Same price with or without backlight.'],
+ 'f1a': ['Карта мира — от 80 000 ₸ (150×100 см) до 260 000 ₸ (500×300 см), карта Казахстана — от 80 000 ₸ (100×55 см) до 210 000 ₸ (300×170 см), рельефная 3D-карта РК — на 40 000 ₸ дороже. Цена одинаковая с подсветкой и без неё, доставка и установка по Казахстану бесплатно. Точную цену вашего размера покажет калькулятор выше.', 'Әлем картасы — 80 000 ₸ (150×100 см) бастап 260 000 ₸ (500×300 см) дейін, Қазақстан картасы — 80 000 ₸ (100×55 см) бастап 210 000 ₸ (300×170 см) дейін. Жарықпен және жарықсыз баға бірдей, Қазақстан бойынша жеткізу және орнату тегін.', 'World map from 80,000 ₸ (150×100 cm) to 260,000 ₸ (500×300 cm); Kazakhstan map from 80,000 ₸ (100×55 cm) to 210,000 ₸ (300×170 cm). Same price with or without backlight.'],
  'f2q': ['Сколько времени занимает изготовление?', 'Дайындау қанша уақыт алады?', 'How long does production take?'],
  'f2a': ['Около 8 рабочих дней после согласования дизайна. Сроки индивидуальных заказов обговариваем отдельно.', 'Дизайн келісілгеннен кейін шамамен 8 жұмыс күні. Жеке тапсырыстардың мерзімі бөлек келісіледі.', 'About 8 working days after design approval. Custom orders are scheduled individually.'],
  'f3q': ['Есть ли доставка и установка в моём городе?', 'Менің қалама жеткізу және орнату бар ма?', 'Do you deliver and install in my city?'],
  'f3a': ['Да, и бесплатно: доставка и установка во всех городах Казахстана включены в цену. Также доставляем в Россию, ОАЭ и другие страны.', 'Иә, тегін: Қазақстанның барлық қалаларына жеткізу және орнату бағаға кіреді. Сондай-ақ Ресейге, БАӘ-ге және басқа елдерге жеткіземіз.', 'Yes. We deliver across Kazakhstan, to cities, towns and villages, as well as to Russia, the UAE and other countries. We arrange installation on site or guide you through DIY installation by video call.'],
- 'f4q': ['Делаете ли вы что-то кроме карт?', 'Картадан басқа не жасайсыздар?', 'Do you make anything besides maps?'],
+ 'f4q': ['Делаете ли вы что-то кроме карт?', 'Картадан басқа бірдеңе жасайсыздар ма?', 'Do you make anything besides maps?'],
  'f4a': ['Да: панели, картины, зеркала, неоновые вывески, часы с логотипом и оформление интерьеров детских садов, школ и офисов под ключ.', 'Иә: панельдер, суреттер, айналар, неон маңдайшалар, логотипі бар сағаттар және балабақша, мектеп пен кеңселерді толық безендіру.', 'Yes: wall panels, paintings, mirrors, neon signs, branded clocks and turnkey interior design for kindergartens, schools and offices.'],
  'f5q': ['Можно в рассрочку?', 'Бөліп төлеуге бола ма?', 'Can I pay in installments?'],
  'f5a': ['Да: Kaspi Red, рассрочка 0-0-12 и 0-0-24. Для компаний работаем по безналу и через госзакупки.', 'Иә: Kaspi Red, 0-0-12 және 0-0-24 бөліп төлеу. Компаниялармен қолма-қолсыз және мемлекеттік сатып алу арқылы жұмыс істейміз.', 'Yes: Kaspi Red, 0-0-12 and 0-0-24 installments. Companies can pay by bank transfer or via public procurement.'],
@@ -219,8 +219,8 @@ T = {
  'rel_l3': ['Контурная подсветка', 'Контурлы подсветка', 'Edge backlight'],
  'rel_l4': ['Для кабинета руководителя, госучреждения или в подарок', 'Басшы кабинетіне, мемлекеттік мекемеге немесе сыйлыққа', 'For an executive office, a public institution or as a gift'],
  'rel_btn': ['Узнать цену рельефной карты', 'Рельефті картаның бағасын білу', 'Get a price for the relief map'],
- 'rel_alt1': ['Рельефная карта РК сбоку: объём гор и контурная подсветка', 'ҚР рельефті картасы бүйірінен: таулардың көлемі және контурлы подсветка', 'Side view of the Kazakhstan relief map: carved mountains and edge backlight'],
- 'rel_alt2': ['Рельеф Абайской области и Восточного Казахстана с подсветкой', 'Абай облысы мен Шығыс Қазақстанның подсветкасы бар рельефі', 'Backlit relief of the Abai and East Kazakhstan regions'],
+ 'rel_alt1': ['Рельефная карта РК сбоку: объём гор и контурная подсветка', 'ҚР рельефті картасы бүйірінен: таулардың көлемі және контурлы жарық', 'Side view of the Kazakhstan relief map: carved mountains and edge backlight'],
+ 'rel_alt2': ['Рельеф Абайской области и Восточного Казахстана с подсветкой', 'Абай облысы мен Шығыс Қазақстанның жарығы бар рельефі', 'Backlit relief of the Abai and East Kazakhstan regions'],
  'rel_alt3': ['Восточный Казахстан на рельефной карте: Алтай, Өскемен, Зайсан', 'Рельефті картадағы Шығыс Қазақстан: Алтай, Өскемен, Зайсан', 'East Kazakhstan on the relief map: Altai, Oskemen, Zaisan'],
  'rel_alt': ['Рельеф карты Казахстана крупным планом', 'Қазақстан картасының рельефі жақыннан', 'Close-up of the Kazakhstan relief map'],
  'gift_kicker': ['Для бизнеса', 'Бизнес үшін', 'For business'],
@@ -279,25 +279,25 @@ EN_WA = 'https://wa.me/77064299895?text=' + _up.quote("Hello! I'm interested in 
 
 JS = {
  'cap': {
-  'g1': ['Карта мира с подсветкой', 'Подсветкасы бар әлем картасы', 'Backlit world map'],
+  'g1': ['Карта мира с подсветкой', 'Жарығы бар әлем картасы', 'Backlit world map'],
   'physical': ['Физическая карта мира', 'Әлемнің физикалық картасы', 'Physical world map'],
   'kids': ['Светлая карта для детской', 'Балалар бөлмесіне ашық түсті карта', 'Light map for a kids’ room'],
   'g7': ['Карта мира с флагами', 'Жалаулары бар әлем картасы', 'World map with flags'],
   'hero': ['Карта мира в гостиной', 'Қонақ бөлмедегі әлем картасы', 'World map in a living room'],
   'g2': ['Карта мира в офисе', 'Кеңседегі әлем картасы', 'World map in an office'],
-  'g3': ['Подсветка крупным планом', 'Подсветка жақыннан', 'Backlight close-up'],
+  'g3': ['Подсветка крупным планом', 'Жарық жақыннан', 'Backlight close-up'],
   'g4': ['Кабинет руководителя', 'Басшы кабинеті', 'Director’s office'],
-  'g5': ['Холодная подсветка', 'Суық подсветка', 'Cool backlight'],
+  'g5': ['Холодная подсветка', 'Суық жарық', 'Cool backlight'],
   'g6': ['Рабочий кабинет', 'Жұмыс кабинеті', 'Study'],
-  'g8': ['Светлая карта с подсветкой', 'Подсветкасы бар ашық карта', 'Light backlit map'],
+  'g8': ['Светлая карта с подсветкой', 'Жарығы бар ашық карта', 'Light backlit map'],
   'light': ['Тёплая подсветка', 'Жылы подсветка', 'Warm backlight'],
   'world': ['Карта мира в квартире', 'Пәтердегі әлем картасы', 'World map in an apartment'],
   'detail': ['Каждая страна — отдельная деталь', 'Әр ел — жеке бөлшек', 'Every country is a separate piece'],
   'install': ['Монтаж карты', 'Картаны орнату', 'Installation'],
   'kazakhstan': ['Карта РК с новыми областями', 'Жаңа облыстары бар ҚР картасы', 'Kazakhstan map with new regions'],
-  'kz/k-navy': ['Ночная карта РК с подсветкой', 'Подсветкасы бар түнгі ҚР картасы', 'Night-style backlit Kazakhstan map'],
+  'kz/k-navy': ['Ночная карта РК с подсветкой', 'Жарығы бар түнгі ҚР картасы', 'Night-style backlit Kazakhstan map'],
   'kz/k-phys': ['Физическая карта Казахстана', 'Қазақстанның физикалық картасы', 'Physical map of Kazakhstan'],
-  'kz/k-phys2': ['Физическая карта РК с подсветкой', 'Подсветкасы бар ҚР физикалық картасы', 'Backlit physical map of Kazakhstan'],
+  'kz/k-phys2': ['Физическая карта РК с подсветкой', 'Жарығы бар ҚР физикалық картасы', 'Backlit physical map of Kazakhstan'],
   'kz/k-dark': ['Карта РК в переговорной', 'Келіссөз бөлмесіндегі ҚР картасы', 'Kazakhstan map in a meeting room'],
   'kz/k-reception': ['Карта РК на ресепшене', 'Ресепшендегі ҚР картасы', 'Kazakhstan map at a reception'],
   'relief/r3019': ['Рельефная 3D-карта РК', 'ҚР рельефті 3D картасы', '3D relief map of Kazakhstan'],
@@ -312,13 +312,13 @@ JS = {
   'gift/shezhire': ['Шежіре — родословное древо', 'Шежіре — ата-тек ағашы', 'Shezhire family tree'],
   'gift/autopapa': ['Брендированная картина AUTO PAPA', 'AUTO PAPA брендтелген суреті', 'Branded artwork for AUTO PAPA'],
   'mirrors/m1': ['Instagram-зеркало для салона', 'Салонға арналған Instagram-айна', 'Instagram mirror for a salon'],
-  'mirrors/m3': ['Instagram-зеркало с подсветкой', 'Подсветкасы бар Instagram-айна', 'Backlit Instagram mirror'],
+  'mirrors/m3': ['Instagram-зеркало с подсветкой', 'Жарығы бар Instagram-айна', 'Backlit Instagram mirror'],
   'services/poster': ['Брендированная картина для автосалона', 'Автосалонға брендтелген сурет', 'Branded artwork for a car dealer'],
   'services/interior2': ['Оформление детского сада', 'Балабақшаны безендіру', 'Kindergarten interior'],
   'panels/school-mural': ['Панно для школы', 'Мектепке арналған панно', 'School wall art'],
  'services/panels': ['Декор-панель «Робот»', '«Робот» декор-панелі', '“Robot” wall panel'],
   'services/painting': ['Картина в раме для офиса', 'Кеңсеге арналған жақтаудағы сурет', 'Framed artwork for an office'],
-  'panels/fairies': ['Панель с подсветкой «Феи»', '«Перілер» подсветкалы панелі', 'Backlit “Fairies” panel'],
+  'panels/fairies': ['Панель с подсветкой «Феи»', '«Перілер» жарығы бар панелі', 'Backlit “Fairies” panel'],
   'panels/space-corridor': ['Оформление коридора «Космос»', '«Ғарыш» дәлізін безендіру', '“Space” corridor design'],
   'panels/kids-robot': ['Панель для детского центра', 'Балалар орталығына арналған панель', 'Panel for a kids’ centre'],
   'panels/planets': ['Панель «Планеты»', '«Планеталар» панелі', '“Planets” panel'],
@@ -352,16 +352,16 @@ HERO = {'world': 'hero-wide.jpg', 'kz': 'hero-kz.jpg', 'biz': 'hero-biz.jpg'}
 # Тексты, которые отличаются на трёх страницах (мир / Казахстан / бизнес)
 PT = {
  'kz': {
-  'title': ['Карта Казахстана из дерева с подсветкой — ECOMAPS', 'Подсветкасы бар ағаш Қазақстан картасы — ECOMAPS', 'Wooden backlit map of Kazakhstan — ECOMAPS'],
+  'title': ['Карта Казахстана из дерева с подсветкой — ECOMAPS', 'Жарығы бар ағаш Қазақстан картасы — ECOMAPS', 'Wooden backlit map of Kazakhstan — ECOMAPS'],
   'desc': ['Деревянная карта Казахстана с новыми областями и рельефная 3D-карта РК — наша разработка. Логотип в подарок, доставка и монтаж по всему Казахстану.', 'Жаңа облыстары бар ағаш Қазақстан картасы және ҚР рельефті 3D картасы. Логотип сыйлыққа, бүкіл Қазақстан бойынша жеткізу және орнату.', ''],
   'og_title': ['ECOMAPS — карта Казахстана из дерева', 'ECOMAPS — ағаштан жасалған Қазақстан картасы', 'ECOMAPS — wooden map of Kazakhstan'],
   'h1k': ['', '', ''],
   'h1a': ['Карта Казахстана', 'Қазақстан картасы', 'Map of Kazakhstan'],
   'h1b': ['из дерева', 'ағаштан', 'in wood'],
-  'hero_lead': ['Новые границы областей, подсветка, логотип компании и рельефная 3D-карта РК, которую в Казахстане делаем только мы.', 'Облыстардың жаңа шекаралары, подсветка, компания логотипі және Қазақстанда тек біз жасайтын ҚР рельефті 3D картасы.', 'New regional borders, backlight, your company logo and a 3D relief map of Kazakhstan that only we make.'],
+  'hero_lead': ['Новые границы областей, подсветка, логотип компании и рельефная 3D-карта РК, которую в Казахстане делаем только мы.', 'Облыстардың жаңа шекаралары, жарық, компания логотипі және Қазақстанда тек біз жасайтын ҚР рельефті 3D картасы.', 'New regional borders, backlight, your company logo and a 3D relief map of Kazakhstan that only we make.'],
   'cat_h_a': ['Выберите', 'Қазақстан картасын', 'Choose'],
   'cat_h_b': ['карту Казахстана', 'таңдаңыз', 'your Kazakhstan map'],
-  'hero_alt': ['Рельефная карта Казахстана с подсветкой', 'Подсветкасы бар Қазақстанның рельефті картасы', 'Backlit relief map of Kazakhstan'],
+  'hero_alt': ['Рельефная карта Казахстана с подсветкой', 'Жарығы бар Қазақстанның рельефті картасы', 'Backlit relief map of Kazakhstan'],
  },
  'biz': {
   'title': ['Декор для бизнеса: панели, зеркала, картины — ECOMAPS', 'Бизнеске декор: панельдер, айналар, суреттер — ECOMAPS', 'Business décor: panels, mirrors, artwork — ECOMAPS'],
@@ -455,14 +455,14 @@ def reviews_html(mode, i, v):
 
 def hero_price(mode, i, v):
     if mode not in PRICES: return ''
-    lo = min(p for *_, p in PRICES[mode])
+    lo = v.get('_pfrom') or min(p for *_, p in PRICES[mode])
     f = lambda n: f'{round(n):,}'.replace(',', ' ' if i != 2 else ',')
-    if i == 1: main = f'<b>{f(lo)} ₸</b> {v["hp_from"]}'
+    if i == 1: main = f'<b>{f(lo)} ₸</b>-ден {v["hp_from"]}'
     else: main = f'{v["hp_from"]} <b>{f(lo)} ₸</b>'
     inst = v['hp_inst'].replace('{m}', f(lo / 12))
     return f'<p class="hprice reveal">{main}{" · " + inst if inst else ""}</p>'
 
-from landings import LANDINGS
+from landings import LANDINGS, REDIRECTS, FOOTER_SKIP
 
 def _nav(L, i): return L['kk']['nav'] if i == 1 and L.get('kk') else L['nav']
 
@@ -473,6 +473,12 @@ def seo_html(L, i=0):
     lp = LANGS[i][2]
     rel = [x for x in LANDINGS if x['slug'] != L['slug'] and (i == 0 or x.get('kk'))]
     rel.sort(key=lambda x: (x['mode'] != L['mode'], x['slug'].startswith('karta-mira-') and x['slug'].count('-') == 2 and x['slug'][11:-1] not in ('na-stenu',)))
+    if L['slug'] == 'dostavka-po-kazakhstanu/':
+        rel = [x for x in rel if x['slug'] in FOOTER_SKIP] + [x for x in rel if x['slug'] not in FOOTER_SKIP]
+    elif L['slug'] in FOOTER_SKIP:
+        rel = [x for x in rel if x['slug'] == 'dostavka-po-kazakhstanu/'] + [x for x in rel if x['slug'] not in FOOTER_SKIP and x['slug'] != 'dostavka-po-kazakhstanu/']
+    else:
+        rel = [x for x in rel if x['slug'] not in FOOTER_SKIP]
     see = ''.join(f'<a href="/{lp}{x["slug"]}">{esc(_nav(x, i))}</a>' for x in rel[:5])
     see_t = ['Смотрите также:', 'Сондай-ақ қараңыз:', 'See also:'][i]
     return (f'<section class="about-sec seo-sec" id="seo">\n  <div class="wrap">\n    <span class="kicker">ECOMAPS</span>\n'
@@ -482,7 +488,7 @@ def seo_html(L, i=0):
 def seo_links(cur, i=0):
     lp = LANGS[i][2]
     a = ''.join(f'<a href="/{lp}{L["slug"]}"{" class=\"on\"" if L["slug"] == cur else ""}>{esc(_nav(L, i))}</a>'
-                for L in LANDINGS if i == 0 or L.get('kk'))
+                for L in LANDINGS if (i == 0 or L.get('kk')) and L['slug'] not in FOOTER_SKIP)
     return f'<div class="wrap seo-links"><b>{["Популярное:", "Танымал:"][i]}</b> {a}</div>'
 
 def esc(s): return s.replace('&', '&amp;').replace('"', '&quot;').replace('<', '&lt;')
@@ -501,7 +507,7 @@ FQ = {
  'k5q': ['Работаете ли с госучреждениями и школами?', 'Мемлекеттік мекемелер мен мектептермен жұмыс істейсіздер ме?', ''],
  'k5a': ['Да. У нас индустриальный сертификат НПП «Атамекен» и сертификат СТ-KZ, карты есть на omarket.kz. Работаем по безналу и через госзакупки.', 'Иә. Бізде «Атамекен» ҰКП индустриялық сертификаты және СТ-KZ сертификаты бар, карталарымыз omarket.kz-те бар. Қолма-қолсыз және мемлекеттік сатып алу арқылы жұмыс істейміз.', ''],
  'b1q': ['Что такое Instagram-зеркало?', 'Instagram-айна деген не?', 'What is an Instagram mirror?'],
- 'b1a': ['Зеркало в виде поста Instagram с вашим аккаунтом, логотипом, QR-кодом и подсветкой. Его ставят как фотозону в салоне, кофейне, магазине или офисе.', 'Аккаунтыңыз, логотип, QR-код және подсветкасы бар Instagram жазбасы түріндегі айна. Оны салонда, кофеханада, дүкенде немесе кеңседе фотоаймақ ретінде қояды.', 'A mirror styled as an Instagram post with your account, logo, QR code and backlight. It works as a photo zone in a salon, café, shop or office.'],
+ 'b1a': ['Зеркало в виде поста Instagram с вашим аккаунтом, логотипом, QR-кодом и подсветкой. Его ставят как фотозону в салоне, кофейне, магазине или офисе.', 'Аккаунтыңыз, логотип, QR-код және жарығы бар Instagram жазбасы түріндегі айна. Оны салонда, кофеханада, дүкенде немесе кеңседе фотоаймақ ретінде қояды.', 'A mirror styled as an Instagram post with your account, logo, QR code and backlight. It works as a photo zone in a salon, café, shop or office.'],
  'b2q': ['Можно заранее увидеть, как декор будет смотреться у нас?', 'Декордың бізде қалай көрінетінін алдын ала көруге бола ма?', 'Can we see how the décor will look in our space?'],
  'b2a': ['Да. Пришлите фото помещения в WhatsApp, и мы бесплатно сделаем визуализацию.', 'Иә. Бөлменің фотосын WhatsApp-қа жіберіңіз, біз тегін визуализация жасаймыз.', 'Yes. Send us a photo of the room on WhatsApp and we will make a free mock-up.'],
  'b3q': ['Делаете ли по нашему дизайну?', 'Біздің дизайн бойынша жасайсыздар ма?', 'Can you work from our own design?'],
@@ -521,7 +527,7 @@ ABOUT = {
     'Для кабинетов руководителей, акиматов и школ делаем рельефную 3D-карту: горы и впадины фрезеруем на станке с ЧПУ по MDF. Карту можно сделать в фирменных цветах, добавить логотип, подсветку и надписи на казахском, русском или английском языке.',
     'Доставляем и устанавливаем по всему Казахстану. Для организаций работаем по безналу и через госзакупки.'],
    ['ECOMAPS Қазақстан картасын Астанадағы өз өндірісімізде жасаймыз. Суретті басып шығарып, ламинациялап, HDF-ке түсіреміз де лазермен кесеміз, сондықтан әр облыс — жеке бөлшек, ал шекаралар қазіргі әкімшілік картаға сай келеді.',
-    'Басшылар кабинеттеріне, әкімдіктер мен мектептерге рельефті 3D карта жасаймыз: таулар мен ойпаттарды MDF-ке ЦББ станогында фрезалаймыз. Картаны фирмалық түстерде жасап, логотип, подсветка және қазақ, орыс немесе ағылшын тіліндегі жазулар қосуға болады.',
+    'Басшылар кабинеттеріне, әкімдіктер мен мектептерге рельефті 3D карта жасаймыз: таулар мен ойпаттарды MDF-ке ЦББ станогында фрезалаймыз. Картаны фирмалық түстерде жасап, логотип, жарық және қазақ, орыс немесе ағылшын тіліндегі жазулар қосуға болады.',
     'Бүкіл Қазақстан бойынша жеткізіп, орнатамыз. Ұйымдармен қолма-қолсыз және мемлекеттік сатып алу арқылы жұмыс істейміз.'],
    ['We make ECOMAPS maps of Kazakhstan at our own workshop in Astana. The image is printed, laminated, mounted on HDF and laser-cut, so every region is a separate piece and the borders match the current administrative map.',
     'For executive offices and schools we also make a 3D relief map, with mountains and lowlands carved into MDF on a CNC router. The map can be made in your brand colours, with your logo, backlight and labels in Kazakh, Russian or English.',
@@ -534,7 +540,7 @@ ABOUT = {
    ['ECOMAPS делает интерьерный декор под фирменный стиль: многоуровневые панели из дерева, HDF и MDF, Instagram-зеркала с подсветкой, брендированные картины, карты мира и Казахстана с логотипом компании. Режем, гравируем, печатаем и собираем сами в Астане.',
     'Среди наших заказчиков — офисы и ресепшены, салоны, автосалоны, школы, детские сады и детские центры. До заказа бесплатно показываем декор на фото вашего помещения.',
     'Работаем с юрлицами по безналу и через госзакупки, доставляем и монтируем по всему Казахстану. К заказу карты для офиса логотип компании делаем в подарок.'],
-   ['ECOMAPS фирмалық стильге сай интерьер декорын жасайды: ағаш, HDF және MDF-тен көп деңгейлі панельдер, подсветкасы бар Instagram-айналар, брендтелген суреттер, компания логотипі бар әлем және Қазақстан карталары. Астанада өзіміз кесеміз, гравировка жасаймыз, басып шығарамыз және құрастырамыз.',
+   ['ECOMAPS фирмалық стильге сай интерьер декорын жасайды: ағаш, HDF және MDF-тен көп деңгейлі панельдер, жарығы бар Instagram-айналар, брендтелген суреттер, компания логотипі бар әлем және Қазақстан карталары. Астанада өзіміз кесеміз, гравировка жасаймыз, басып шығарамыз және құрастырамыз.',
     'Тапсырыс берушілеріміздің арасында кеңселер мен ресепшендер, салондар, автосалондар, мектептер, балабақшалар және балалар орталықтары бар. Тапсырысқа дейін декорды бөлмеңіздің фотосында тегін көрсетеміз.',
     'Заңды тұлғалармен қолма-қолсыз және мемлекеттік сатып алу арқылы жұмыс істейміз, бүкіл Қазақстан бойынша жеткізіп, орнатамыз. Кеңсеге карта тапсырыс берсеңіз, компания логотипін сыйлыққа жасаймыз.'],
    ['ECOMAPS makes interior décor in your corporate style: multi-layer panels in wood, HDF and MDF, backlit Instagram mirrors, branded artwork, and world and Kazakhstan maps with your company logo. We cut, engrave, print and assemble everything ourselves in Astana.',
@@ -604,11 +610,11 @@ def jsonld(mode, i, path, v):
     page = {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': v['title'], 'description': v['desc'],
             'inLanguage': LANGS[i][1], 'isPartOf': {'@type': 'WebSite', '@id': 'https://ecomaps.kz/#site', 'url': 'https://ecomaps.kz/', 'name': 'ECOMAPS'},
             'about': {'@id': STORE_ID}}
-    prod = {'@type': 'Product', 'name': {'world': v['h1k'] or v['title'], 'kz': v['h1a'] + ' ' + v['h1b'], 'biz': v['h1k']}[mode],
+    prod = {'@type': 'Product', 'name': v.get('_prodname') or {'world': v['h1k'] or v['title'], 'kz': v['h1a'] + ' ' + v['h1b'], 'biz': v['h1k']}[mode],
             'description': v['hero_lead'], 'brand': {'@type': 'Brand', 'name': 'ECOMAPS'},
             'image': 'https://ecomaps.kz/img/' + HERO[mode], 'url': url}
     if mode in PRICES:  # актуальные цены из калькулятора
-        prod['offers'] = {'@type': 'AggregateOffer', 'priceCurrency': 'KZT', 'lowPrice': min(p for *_, p in PRICES[mode]),
+        prod['offers'] = {'@type': 'AggregateOffer', 'priceCurrency': 'KZT', 'lowPrice': v.get('_pfrom') or min(p for *_, p in PRICES[mode]),
                           'highPrice': max(p for *_, p in PRICES[mode]) + max(CALC_ADD.get(mode, {0: 0}).values()),
                           'offerCount': len(PRICES[mode]) * (1 + len(CALC_ADD.get(mode, {}))), 'availability': 'https://schema.org/InStock',
                           'seller': {'@id': STORE_ID}, 'url': url}
@@ -646,8 +652,9 @@ def build_page(mode, pp, i, L=None):
     vals.update({k: v[i] for k, v in PT.get(mode, {}).items()})
     vals['seo_html'] = ''
     if L:
+        if len(L['title']) > 60: L = {**L, 'title': L['title'].replace(' | ECOMAPS', '')}  # Google обрезает ~60 символов
         vals.update(title=L['title'], og_title=L['title'], desc=L['desc'], h1k=L['h1k'], hero_lead=L['lead'],
-                    _xfaq=L.get('faq', []), _rvcity=L.get('rv_city', ''))
+                    _xfaq=L.get('faq', []), _rvcity=L.get('rv_city', ''), _pfrom=L.get('price_from'), _prodname=L.get('prod_name') or L['h1k'])
         vals['seo_html'] = seo_html(L, i)
         home = ['Главная', 'Басты бет', 'Home'][i]
         vals['_crumb'] = [(home, 'https://ecomaps.kz/' + lp), (L['nav'], 'https://ecomaps.kz/' + lp + pp)]
@@ -705,6 +712,21 @@ for mode, pp in PAGES:
     for i in range(len(LANGS)):
         build_page(mode, pp, i)
 
+import shutil
+for old, new in REDIRECTS.items():
+    for lp in ('', 'kz/'):
+        d = os.path.join(ROOT, lp, old)
+        if os.path.isdir(d): shutil.rmtree(d)
+        os.makedirs(d, exist_ok=True)
+        u = f'https://ecomaps.kz/{lp}{new}'
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>ECOMAPS</title><link rel="canonical" href="{u}">'
+            f'<meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0; url={u}"></head>'
+            f'<body><a href="{u}">{u}</a><script>location.replace("{u}")</script></body></html>')
+for d in ('karta-mira-aktobe', 'karta-mira-kostanay', 'karta-mira-pavlodar', 'karta-mira-aktau', 'karta-mira-uralsk'):
+    for lp in ('', 'kz'):
+        x = os.path.join(ROOT, lp, d)
+        if os.path.isdir(x): shutil.rmtree(x)
 for L in LANDINGS:
     build_page(L['mode'], L['slug'], 0, L)
     if L.get('kk'):
