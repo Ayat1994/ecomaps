@@ -83,7 +83,8 @@ export class State extends DurableObject {
         this.sql.exec('DELETE FROM pending WHERE key=?', r.key);
         if (row.alerted_at) {
           const waited = workMinutes(row.first_in, ev.created_at, env.WORK_HOURS);
-          await tg(env, `✅ Клиенту ответили через ${dur(waited)} — ${esc(await this.userName(by))}\n${leadLink(env, row.lead_id, row.contact_id)}`);
+          const u = await this.user(by);
+          await tg(env, `✅ Клиенту ответили через ${dur(waited)}\n👤 Ответил: ${esc(u.name)}${u.group ? ' · ' + esc(u.group) : ''}\n${leadLink(env, row.lead_id, row.contact_id)}`);
         }
       }
     }
@@ -115,21 +116,69 @@ export class State extends DurableObject {
       const first = !row.alerted_at && waited >= th;
       const again = remind && row.alerted_at && workMinutes(row.alerted_at, now, env.WORK_HOURS) >= remind;
       if (!first && !again) continue;
-      await tg(env, `💬 Клиент ждёт ответа ${dur(waited)}\n👤 ${esc(await this.userName(row.resp))}\n${leadLink(env, row.lead_id, row.contact_id)}`);
+      await tg(env, await this.waitCard(row, waited, !!row.alerted_at));
       this.sql.exec('UPDATE pending SET alerted_at=? WHERE key=?', now, row.key);
     }
     this.sql.exec('DELETE FROM pending WHERE first_in < ?', now - 3 * 86400);
   }
 
-  async userName(id) {
-    if (!id) return 'ответственный не назначен';
-    let users = this.get('users'), ts = Number(this.get('users_ts') || 0);
-    if (!users || Date.now() / 1000 - ts > 86400) {
-      const j = await amo(this.env, '/users', [['limit', 250]]);
-      users = JSON.stringify(Object.fromEntries(((j._embedded || {}).users || []).map(u => [u.id, u.name])));
-      this.set('users', users); this.set('users_ts', Math.floor(Date.now() / 1000));
+  // карточка тревоги: отдел, менеджер, воронка и этап, клиент
+  async waitCard(row, waited, again) {
+    let lead = null;
+    if (row.lead_id) lead = (await leadsByIds(this.env, [row.lead_id]).catch(() => ({})))[row.lead_id] || null;
+    const u = await this.user(lead ? lead.responsible_user_id : row.resp);
+    const stage = lead ? await this.stageName(lead.pipeline_id, lead.status_id) : '';
+    return [
+      `${again ? '🔁 Всё ещё ждёт' : '🚨 Клиент ждёт ответа'} ${dur(waited)}`,
+      `🏢 Отдел: ${esc(u.group || 'не указан')}`,
+      `👤 Менеджер: ${esc(u.name)}`,
+      stage ? `📂 ${esc(stage)}` : '',
+      lead && lead.name ? `🧾 ${esc(lead.name)}` : '',
+      leadLink(this.env, row.lead_id, row.contact_id),
+    ].filter(Boolean).join('\n');
+  }
+
+  // справочники amoCRM (пользователи с отделами, воронки) — кэш на сутки
+  async dict(key, load) {
+    const ts = Number(this.get(key + '_ts') || 0), now = Math.floor(Date.now() / 1000);
+    let v = this.get(key);
+    if (!v || now - ts > 86400) {
+      v = JSON.stringify(await load());
+      this.set(key, v); this.set(key + '_ts', now);
     }
-    return JSON.parse(users)[id] || `id ${id}`;
+    return JSON.parse(v);
+  }
+
+  async users() {
+    return this.dict('users2', async () => {
+      const j = await amo(this.env, '/users', [['limit', 250], ['with', 'group']]);
+      const groups = Object.fromEntries((((j._embedded || {}).groups) || []).map(g => [g.id, g.name]));
+      const out = {};
+      for (const u of ((j._embedded || {}).users || [])) {
+        const g = (((u._embedded || {}).groups) || [])[0];
+        const gid = (u.rights || {}).group_id;
+        out[u.id] = { name: u.name, group: (g && g.name) || groups[gid] || '' };
+      }
+      return out;
+    });
+  }
+
+  async user(id) {
+    if (!id) return { name: 'ответственный не назначен', group: '' };
+    return (await this.users())[id] || { name: `id ${id}`, group: '' };
+  }
+
+  async userName(id) { return (await this.user(id)).name; }
+
+  async stageName(pipelineId, statusId) {
+    const p = await this.dict('pipelines', async () => {
+      const j = await amo(this.env, '/leads/pipelines');
+      return Object.fromEntries((((j._embedded || {}).pipelines) || []).map(p => [p.id,
+        { name: p.name, st: Object.fromEntries((((p._embedded || {}).statuses) || []).map(s => [s.id, s.name])) }]));
+    }).catch(() => ({}));
+    const pp = p[pipelineId];
+    if (!pp) return '';
+    return `${pp.name}${pp.st[statusId] ? ' → ' + pp.st[statusId] : ''}`;
   }
 
   // ---------- 2. разбор звонков ----------
@@ -172,7 +221,8 @@ export class State extends DurableObject {
     let leadId = n._ent === 'leads' ? n.entity_id : null, contactId = n._ent === 'contacts' ? n.entity_id : null;
     if (!leadId && contactId) { const l = await leadForContact(env, contactId); leadId = l ? l.id : null; }
     const userId = n.responsible_user_id || n.created_by;
-    const manager = await this.userName(userId);
+    const mu = await this.user(userId);
+    const manager = mu.name;
     const direction = n.note_type === 'call_in' ? 'входящий' : 'исходящий';
     const sec = Number(p.duration) || 0;
     const meta = `Менеджер: ${manager}. Звонок ${direction}, ${Math.floor(sec / 60)} мин ${sec % 60} с.`;
@@ -194,7 +244,7 @@ export class State extends DurableObject {
     else return;
     const ls = Number(d.lead_score) || 0;
     const tips = (d.improve || []).slice(0, 3).map(x => '• ' + esc(x)).join('\n');
-    await tg(env, `${head}\n👤 ${esc(manager)}\n📱 ${direction}, ${Math.floor(sec / 60)} мин ${sec % 60} с\n` +
+    await tg(env, `${head}\n🏢 Отдел: ${esc(mu.group || 'не указан')}\n👤 Менеджер: ${esc(manager)}\n📱 ${direction}, ${Math.floor(sec / 60)} мин ${sec % 60} с\n` +
       `Оценка лида: ${ls >= 3 ? '🟢' : '⚪️'} ${ls} — ${esc(d.lead_status)}\n\n${esc(d.summary)}\n` +
       (tips ? `\n<b>Что улучшить:</b>\n${tips}\n` : '') +
       (d.offer ? `\n<b>Что предложить:</b> ${esc(d.offer)}\n` : '') +
