@@ -1,0 +1,28 @@
+# Контроль отдела продаж (бот-«стукач») — Cloudflare Worker. Деплой: .github/workflows/deploy-sales-worker.yml
+name = "ecomaps-sales-watch"
+main = "index.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+
+[triggers]
+crons = ["* * * * *"]   # каждую минуту
+
+[[durable_objects.bindings]]
+name = "STATE"
+class_name = "State"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["State"]
+
+[vars]
+AMO_DOMAIN = "654687.amocrm.ru"
+THRESHOLD_MIN = "15"          # через сколько рабочих минут без ответа — тревога
+REMIND_EVERY_MIN = "30"       # повторять тревогу каждые N рабочих минут (0 — один раз)
+WORK_HOURS = "1-5 10:00-18:00"  # рабочее время по Астане: 1 = пн … 7 = вс; можно «1-5 10:00-18:00; 6 11:00-16:00»
+IGNORE_USER_IDS = ""          # ID пользователей amoCRM, чьи ответы не считаются ответом менеджера (ИИ-ассистент, автоответы), через запятую
+CALL_MIN_SEC = "40"           # звонки короче — не разбираем
+ALERT_BELOW = "70"            # ниже — «Звонок ниже 70%»
+GOOD_FROM = "90"              # от этого — «Хороший звонок»
+NOTIFY_ALL_CALLS = "0"        # 1 — присылать в Telegram каждый разбор
+GEMINI_MODEL = "gemini-3.5-flash-lite"

@@ -1,0 +1,31 @@
+name: Отчёты отдела продаж в Telegram
+
+on:
+  schedule:
+    - cron: '7 4 * * 1'    # понедельник 09:07 по Астане — менеджеры за неделю
+    - cron: '7 14 * * *'   # каждый день 19:07 — целевые действия за месяц
+  workflow_dispatch:
+    inputs:
+      report:
+        description: 'week — менеджеры за неделю, month — целевые действия за месяц'
+        required: true
+        default: 'week'
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/reports
+      - name: Собрать и отправить
+        env:
+          AMO_TOKEN: ${{ secrets.AMO_TOKEN }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          REPORT: ${{ inputs.report || (github.event.schedule == '7 4 * * 1' && 'week' || 'month') }}
+        run: python3 .github/reports/sales_report.py
