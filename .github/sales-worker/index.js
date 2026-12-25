@@ -77,13 +77,14 @@ export class State extends DurableObject {
           r.key, r.lead_id, r.contact_id, r.resp, ev.created_at);
       } else {
         const by = Number(ev.created_by) || 0;
-        if (!by || ignore.has(by)) continue; // автоответ / робот / ИИ-ассистент
+        if (ignore.has(by)) continue; // эти пользователи не считаются ответом (IGNORE_USER_IDS)
+        // ответ бота/ИИ-ассистента (created_by = 0 или пользователь-бот) тоже считается ответом клиенту
         const row = this.sql.exec('SELECT * FROM pending WHERE key=?', r.key).toArray()[0];
         if (!row) continue;
         this.sql.exec('DELETE FROM pending WHERE key=?', r.key);
         if (row.alerted_at) {
           const waited = workMinutes(row.first_in, ev.created_at, env.WORK_HOURS);
-          const u = await this.user(by);
+          const u = by ? await this.user(by) : { name: 'бот (автоответ)', group: '' };
           await tg(env, `✅ Клиенту ответили через ${dur(waited)}\n👤 Ответил: ${esc(u.name)}${u.group ? ' · ' + esc(u.group) : ''}\n${leadLink(env, row.lead_id, row.contact_id)}`);
         }
       }
