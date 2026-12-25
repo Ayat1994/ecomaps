@@ -77,13 +77,14 @@ export class State extends DurableObject {
           r.key, r.lead_id, r.contact_id, r.resp, ev.created_at);
       } else {
         const by = Number(ev.created_by) || 0;
-        if (!by || ignore.has(by)) continue; // автоответ / робот / ИИ-ассистент
+        if (ignore.has(by)) continue; // эти пользователи не считаются ответом (IGNORE_USER_IDS)
+        // ответ бота/ИИ-ассистента (created_by = 0 или пользователь-бот) тоже считается ответом клиенту
         const row = this.sql.exec('SELECT * FROM pending WHERE key=?', r.key).toArray()[0];
         if (!row) continue;
         this.sql.exec('DELETE FROM pending WHERE key=?', r.key);
         if (row.alerted_at) {
           const waited = workMinutes(row.first_in, ev.created_at, env.WORK_HOURS);
-          const u = await this.user(by);
+          const u = by ? await this.user(by) : { name: 'бот (автоответ)', group: '' };
           await tg(env, `✅ Клиенту ответили через ${dur(waited)}\n👤 Ответил: ${esc(u.name)}${u.group ? ' · ' + esc(u.group) : ''}\n${leadLink(env, row.lead_id, row.contact_id)}`);
         }
       }
@@ -128,9 +129,10 @@ export class State extends DurableObject {
     if (row.lead_id) lead = (await leadsByIds(this.env, [row.lead_id]).catch(() => ({})))[row.lead_id] || null;
     const u = await this.user(lead ? lead.responsible_user_id : row.resp);
     const stage = lead ? await this.stageName(lead.pipeline_id, lead.status_id) : '';
+    const dept = u.group || (lead ? await this.pipelineName(lead.pipeline_id) : '');
     return [
       `${again ? '🔁 Всё ещё ждёт' : '🚨 Клиент ждёт ответа'} ${dur(waited)}`,
-      `🏢 Отдел: ${esc(u.group || 'не указан')}`,
+      `🏢 Отдел: ${esc(dept || 'не указан')}`,
       `👤 Менеджер: ${esc(u.name)}`,
       stage ? `📂 ${esc(stage)}` : '',
       lead && lead.name ? `🧾 ${esc(lead.name)}` : '',
@@ -170,12 +172,21 @@ export class State extends DurableObject {
 
   async userName(id) { return (await this.user(id)).name; }
 
-  async stageName(pipelineId, statusId) {
-    const p = await this.dict('pipelines', async () => {
+  async pipelineName(pipelineId) {
+    const p = await this.pipelines();
+    return (p[pipelineId] || {}).name || '';
+  }
+
+  async pipelines() {
+    return this.dict('pipelines', async () => {
       const j = await amo(this.env, '/leads/pipelines');
       return Object.fromEntries((((j._embedded || {}).pipelines) || []).map(p => [p.id,
         { name: p.name, st: Object.fromEntries((((p._embedded || {}).statuses) || []).map(s => [s.id, s.name])) }]));
     }).catch(() => ({}));
+  }
+
+  async stageName(pipelineId, statusId) {
+    const p = await this.pipelines();
     const pp = p[pipelineId];
     if (!pp) return '';
     return `${pp.name}${pp.st[statusId] ? ' → ' + pp.st[statusId] : ''}`;
@@ -202,6 +213,7 @@ export class State extends DurableObject {
     for (const n of fresh) {
       const p = n.params || {};
       if ((Number(p.duration) || 0) < minSec || !p.link) {
+        console.log('call', n.id, 'skip', (Number(p.duration) || 0) + 's', p.link ? 'link' : 'no link');
         this.sql.exec('INSERT OR IGNORE INTO calls VALUES (?,?,?,?,?,?)', n.id, null, null, n.created_at, null, 'skip');
       } else if (!todo) todo = n;
     }
@@ -223,12 +235,17 @@ export class State extends DurableObject {
     const userId = n.responsible_user_id || n.created_by;
     const mu = await this.user(userId);
     const manager = mu.name;
+    if (!mu.group && leadId) {
+      const l = (await leadsByIds(env, [leadId]).catch(() => ({})))[leadId];
+      if (l) mu.group = await this.pipelineName(l.pipeline_id);
+    }
     const direction = n.note_type === 'call_in' ? 'входящий' : 'исходящий';
     const sec = Number(p.duration) || 0;
     const meta = `Менеджер: ${manager}. Звонок ${direction}, ${Math.floor(sec / 60)} мин ${sec % 60} с.`;
 
     const d = await gemini(env, p.link, meta);
     const pct = scorePct(d);
+    console.log('call', n.id, 'result', d.is_sales_call === false ? 'not_sales' : pct + '%', sec + 's', manager);
     if (d.is_sales_call === false) {
       this.sql.exec("UPDATE calls SET lead_id=?, user_id=?, status='not_sales' WHERE note_id=?", leadId, userId, n.id);
       return;
